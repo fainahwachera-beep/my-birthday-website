@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fainah's Birthday Experience - Coming Soon</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: auto;
+            padding: 20px;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #fff;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 60px 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .emoji {
+            font-size: 80px;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #764ba2;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tagline {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 40px;
+        }
+
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 15px;
+            margin: 40px 0;
+        }
+
+        .countdown-item {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .countdown-item:hover {
+            transform: scale(1.05);
+        }
+
+        .countdown-number {
+            font-size: 2em;
+            font-weight: bold;
+            display: block;
+        }
+
+        .countdown-label {
+            font-size: 0.85em;
+            opacity: 0.9;
+            margin-top: 8px;
+        }
+
+        .message {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 40px 0;
+            color: #333;
+            font-size: 1.05em;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+            padding: 16px 50px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(245, 87, 108, 0.3);
+            margin: 15px 10px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(245, 87, 108, 0.4);
+        }
+
+        .cta-button:active {
+            transform: translateY(-1px);
+        }
+
+        .bookmark-section {
+            background: #f0f4ff;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 40px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .bookmark-section h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .bookmark-section p {
+            color: #666;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+        }
+
+        .bookmark-button {
+            background: white;
+            color: #667eea;
+            padding: 10px 25px;
+            border: 2px solid #667eea;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+            font-size: 0.95em;
+        }
+
+        .bookmark-button:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .share-section {
+            background: #f0f4ff;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 40px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .share-section h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .share-section p {
+            color: #666;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+        }
+
+        .share-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .share-btn {
+            background: white;
+            color: #667eea;
+            padding: 10px 20px;
+            border: 2px solid #667eea;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9em;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .share-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            color: #999;
+            font-size: 0.85em;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .visitor-counter {
+            background: linear-gradient(135deg, #fff5f7, #ffe4ec);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+            text-align: center;
+            font-size: 0.9em;
+            color: #764ba2;
+            border: 1px solid #f8bbd0;
+        }
+
+        .visitor-count {
+            font-weight: bold;
+            font-size: 1.3em;
+            color: #f5576c;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 25px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .emoji {
+                font-size: 60px;
+            }
+
+            .countdown {
+                gap: 10px;
+            }
+
+            .countdown-item {
+                padding: 20px;
+            }
+
+            .countdown-number {
+                font-size: 1.7em;
+            }
+
+            .cta-button {
+                padding: 14px 40px;
+                font-size: 1em;
+            }
+
+            .message {
+                font-size: 0.95em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 1.6em;
+            }
+
+            .emoji {
+                font-size: 50px;
+            }
+
+            .countdown {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .countdown-item {
+                padding: 15px;
+            }
+
+            .countdown-number {
+                font-size: 1.5em;
+            }
+
+            .cta-button {
+                padding: 12px 30px;
+                font-size: 0.95em;
+                margin: 10px 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="emoji">🎂</div>
+        <h1>Fainah's Birthday Experience</h1>
+        <p class="tagline">is Coming Soon!</p>
+
+        <div class="countdown">
+            <div class="countdown-item">
+                <span class="countdown-number" id="days">0</span>
+                <span class="countdown-label">Days</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-number" id="hours">0</span>
+                <span class="countdown-label">Hours</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-number" id="minutes">0</span>
+                <span class="countdown-label">Minutes</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-number" id="seconds">0</span>
+                <span class="countdown-label">Seconds</span>
+            </div>
+        </div>
+
+        <div class="message">
+            <p>Get ready to celebrate! 🎉 On <strong>March 21, 2026</strong>, the full birthday gallery will launch with photos, memories, and surprises.</p>
+        </div>
+
+        <a href="https://example.com/birthday-gallery" class="cta-button" id="mainLink">Visit the Gallery</a>
+
+        <div class="bookmark-section">
+            <h3>📌 Don't Miss It!</h3>
+            <p>Bookmark this page to stay updated and be notified when the gallery opens.</p>
+            <button class="bookmark-button" onclick="bookmarkPage()">Bookmark This Page</button>
+            <button class="bookmark-button" id="reminderBtn" onclick="toggleReminder()" style="margin-left: 10px;">🔔 Set Reminder</button>
+        </div>
+
+        <div class="share-section">
+            <h3>📢 Invite Your Friends!</h3>
+            <p>Share this special event with people you care about.</p>
+            <div class="share-buttons">
+                <button class="share-btn" onclick="shareToWhatsApp()">💬 WhatsApp</button>
+                <button class="share-btn" onclick="shareToFacebook()">👍 Facebook</button>
+                <button class="share-btn" onclick="shareToEmail()">📧 Email</button>
+                <button class="share-btn" onclick="shareNative()">🔗 Share Link</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Celebrate with me on March 21! 🎊</p>
+            <div class="visitor-counter">
+                👥 <span class="visitor-count" id="visitorCount">0</span> people are celebrating!
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Countdown Timer
+        function updateCountdown() {
+            const targetDate = new Date('March 21, 2026').getTime();
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours;
+            document.getElementById('minutes').textContent = minutes;
+            document.getElementById('seconds').textContent = seconds;
+
+            if (distance < 0) {
+                document.querySelector('.countdown').innerHTML = '<div style="grid-column: 1/-1; padding: 20px;"><h2 style="color: #764ba2;">🎉 It\'s Time! 🎉</h2></div>';
+            }
+        }
+
+        // Update countdown every second
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Confetti Animation
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.backgroundColor = ['#667eea', '#764ba2', '#f093fb', '#f5576c', '#ffecd2'][Math.floor(Math.random() * 5)];
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 5000);
+            }
+        }
+
+        // Create initial confetti and repeat every 5 seconds
+        createConfetti();
+        setInterval(createConfetti, 5000);
+
+        // Bookmark Functionality
+        function bookmarkPage() {
+            if (window.sidebar && window.sidebar.addPanel) {
+                window.sidebar.addPanel(document.title, window.location.href, '');
+            } else if (window.external && ('AddFavorite' in window.external)) {
+                window.external.AddFavorite(window.location.href, document.title);
+            } else {
+                alert('👉 Press Ctrl+D (or Cmd+D on Mac) to bookmark this page!');
+            }
+        }
+
+        // Reminder Functionality
+        function toggleReminder() {
+            const reminderBtn = document.getElementById('reminderBtn');
+            const reminderActive = localStorage.getItem('birthdayReminder') === 'true';
+
+            if (!reminderActive) {
+                // Request notification permission
+                if ('Notification' in window) {
+                    if (Notification.permission === 'granted') {
+                        enableReminder();
+                    } else if (Notification.permission !== 'denied') {
+                        Notification.requestPermission().then((permission) => {
+                            if (permission === 'granted') {
+                                enableReminder();
+                            } else {
+                                alert('Please enable notifications to use reminders!');
+                            }
+                        });
+                    } else {
+                        alert('Notifications are blocked. Please enable them in your browser settings.');
+                    }
+                } else {
+                    alert('Your browser does not support notifications.');
+                }
+            } else {
+                disableReminder();
+            }
+        }
+
+        function enableReminder() {
+            localStorage.setItem('birthdayReminder', 'true');
+            const reminderBtn = document.getElementById('reminderBtn');
+            reminderBtn.textContent = '✅ Reminder Set!';
+            reminderBtn.style.background = '#667eea';
+            reminderBtn.style.color = 'white';
+            
+            // Show confirmation
+            if ('Notification' in window && Notification.permission === 'granted') {
+                new Notification('Reminder Set! 🎂', {
+                    body: "You'll be notified when Fainah's birthday gallery opens on March 21!",
+                    icon: '🎂'
+                });
+            }
+            
+            checkBirthdayReminder();
+        }
+
+        function disableReminder() {
+            localStorage.setItem('birthdayReminder', 'false');
+            const reminderBtn = document.getElementById('reminderBtn');
+            reminderBtn.textContent = '🔔 Set Reminder';
+            reminderBtn.style.background = 'white';
+            reminderBtn.style.color = '#667eea';
+        }
+
+        function checkBirthdayReminder() {
+            const reminderActive = localStorage.getItem('birthdayReminder') === 'true';
+            if (!reminderActive) return;
+
+            const targetDate = new Date('March 21, 2026').getTime();
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            // Show notification if it's the birthday or within 1 minute before
+            if (distance <= 60000 && distance > -86400000) {
+                if ('Notification' in window && Notification.permission === 'granted') {
+                    new Notification("🎉 It's Fainah's Birthday! 🎉", {
+                        body: 'The birthday gallery is now open! Click to visit.',
+                        icon: '🎂',
+                        tag: 'birthday-reminder'
+                    });
+                }
+            }
+        }
+
+        // Check reminder every minute
+        setInterval(checkBirthdayReminder, 60000);
+        
+        // Initialize visitor counter on page load
+        window.addEventListener('load', function() {
+            initializeVisitorCounter();
+        });
+
+        function initializeVisitorCounter() {
+            // Get current visitor count from localStorage
+            let visitorCount = localStorage.getItem('birthdayVisitors') || 0;
+            visitorCount = parseInt(visitorCount) + 1;
+
+            // Save updated count
+            localStorage.setItem('birthdayVisitors', visitorCount);
+
+            // Display the count
+            document.getElementById('visitorCount').textContent = visitorCount;
+
+            // Also initialize reminder state
+            const reminderActive = localStorage.getItem('birthdayReminder') === 'true';
+            if (reminderActive) {
+                const reminderBtn = document.getElementById('reminderBtn');
+                reminderBtn.textContent = '✅ Reminder Set!';
+                reminderBtn.style.background = '#667eea';
+                reminderBtn.style.color = 'white';
+                checkBirthdayReminder();
+            }
+        }
+
+        // Share Functions
+        function getShareText() {
+            return "You're invited to Fainah's Birthday Experience! 🎂 It launches on March 21, 2026. Join me to celebrate! Don't miss it!";
+        }
+
+        function getShareUrl() {
+            return window.location.href;
+        }
+
+        function shareToWhatsApp() {
+            const text = encodeURIComponent(getShareText());
+            const url = encodeURIComponent(getShareUrl());
+            window.open(`https://wa.me/?text=${text} ${url}`, '_blank');
+        }
+
+        function shareToFacebook() {
+            const url = encodeURIComponent(getShareUrl());
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank');
+        }
+
+        function shareToEmail() {
+            const subject = encodeURIComponent("You're Invited to Fainah's Birthday Experience! 🎂");
+            const body = encodeURIComponent(getShareText() + "\n\n" + getShareUrl());
+            window.open(`mailto:?subject=${subject}&body=${body}`);
+        }
+
+        function shareNative() {
+            if (navigator.share) {
+                navigator.share({
+                    title: "Fainah's Birthday Experience",
+                    text: getShareText(),
+                    url: getShareUrl()
+                }).catch(err => console.log('Error sharing:', err));
+            } else {
+                // Fallback: Copy to clipboard
+                const shareUrl = getShareUrl();
+                navigator.clipboard.writeText(shareUrl).then(() => {
+                    alert('Link copied to clipboard! 📋\n\nShare it with: ' + getShareText());
+                }).catch(() => {
+                    alert('Share this link:\n\n' + shareUrl);
+                });
+            }
+        }
+    </script>
+</body>
+</html>
