@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Birthday Celebration 🎉</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Confetti container for celebration effect -->
+    <div id="confetti-container"></div>
+
+    <!-- Navigation bar -->
+    <nav class="navbar">
+        <div class="nav-brand">🎂 Birthday 2026</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#countdown">Countdown</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#videos">Videos</a></li>
+            <li><a href="#upload">Upload</a></li>
+            <li><a href="#achievements">Achievements</a></li>
+            <li><a href="#guestbook">Guestbook</a></li>
+            <li><a href="#gifts">Gifts</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero/Landing Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">You're Invited to My 17th Birthday! 🎈</h1>
+            <p class="hero-subtitle">Join me on March 21, 2026 as I turn 17</p>
+            <p class="hero-message">
+                I'm thrilled to share this special day with you, my amazing long-distance friend!
+                This page is dedicated to celebrating together, sharing memories, and creating new ones.
+            </p>
+            <button class="btn btn-primary" onclick="document.getElementById('countdown').scrollIntoView({behavior: 'smooth'})">
+                See the Countdown
+            </button>
+        </div>
+        <div class="hero-decoration">
+            <span class="emoji animated">🎂</span>
+            <span class="emoji animated">🎉</span>
+            <span class="emoji animated">🎁</span>
+        </div>
+    </section>
+
+    <!-- Countdown Timer Section -->
+    <section id="countdown" class="countdown-section">
+        <h2>Time Until My Birthday</h2>
+        <div class="countdown-container">
+            <div class="countdown-item">
+                <span class="countdown-number" id="days">0</span>
+                <span class="countdown-label">Days</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-number" id="hours">0</span>
+                <span class="countdown-label">Hours</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-number" id="minutes">0</span>
+                <span class="countdown-label">Minutes</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-number" id="seconds">0</span>
+                <span class="countdown-label">Seconds</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notification & Reminder Section -->
+    <section id="reminder" class="reminder-section">
+        <div class="reminder-card">
+            <div class="reminder-icon" id="reminderIcon">⏰</div>
+            <div class="reminder-content">
+                <h3 id="reminderText">Get Excited! My Birthday is Coming! 🎉</h3>
+                <p id="reminderSubtext">Enable notifications to get reminders when it's time to celebrate</p>
+            </div>
+            <button id="notificationBtn" class="btn btn-primary reminder-btn">Enable Notifications</button>
+        </div>
+
+        <!-- Reminder Settings -->
+        <div class="reminder-settings">
+            <h4>⚙️ Reminder Preferences</h4>
+            <div class="settings-grid">
+                <label class="setting-option">
+                    <input type="checkbox" id="reminderSound" checked>
+                    <span>Sound notifications</span>
+                </label>
+                <label class="setting-option">
+                    <input type="checkbox" id="reminderVibration" checked>
+                    <span>Vibration (mobile)</span>
+                </label>
+                <label class="setting-option">
+                    <input type="checkbox" id="reminderBrowser" checked>
+                    <span>Browser notifications</span>
+                </label>
+                <label class="setting-option">
+                    <input type="checkbox" id="reminderPrompt" checked>
+                    <span>Banner reminders</span>
+                </label>
+            </div>
+        </div>
+    </section>
+    
+    <input type="password" id="adminPass" placeholder="Enter admin password">
+<button id="unlockAdmin">Unlock Preview</button>
+
+    <!-- Photo Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <h2>My Photo Gallery 📸</h2>
+        <p class="section-subtitle">Moments that make me smile</p>
+        <div class="gallery-grid">
+            <!-- Note: Replace these with your own images -->
+            <div class="gallery-item">
+                <img src="Saved Pictures/hotel .jpeg" alt="Memory 1">
+                <div class="gallery-overlay">
+                    <p>Adventure Time</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="Saved Pictures/largest tower in arusha.jpeg" alt="Memory 2">
+                <div class="gallery-overlay">
+                    <p>Travel Memories</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="Saved Pictures/familyh.jpeg" alt="Memory 3">
+                <div class="gallery-overlay">
+                    <p>With Family</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="Saved Pictures/me.jpeg" alt="Memory 4">
+                <div class="gallery-overlay">
+                    <p>Just Me</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="Saved Pictures/the mall.jpeg" alt="Memory 5">
+                <div class="gallery-overlay">
+                    <p>Favorite Place</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="Saved Pictures/WhatsApp Image 2026-03-18 at 04.54.56.jpeg" alt="Memory 6">
+                <div class="gallery-overlay">
+                    <p>Special Moment</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="Saved Pictures/fav person.jpeg" alt="Memory 6">
+                <div class="gallery-overlay">
+                    <p>Favorite Person</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="Saved Pictures/fav.jpeg" alt="Memory 6">
+                <div class="gallery-overlay">
+                    <p>Favorite Picture</p>
+                </div>
+            </div>
+        </div>
+        <p class="gallery-note">
+            📝 <em>To customize the gallery: Replace the placeholder image URLs with your own images,
+            or place image files in an "images" folder and update the src attributes.</em>
+        </p>
+    </section>
+
+    <!-- Video Section -->
+    <section id="videos" class="videos-section">
+        <h2>My Happiness Moments 🎬</h2>
+        <p class="section-subtitle">Watch videos that capture my joy and special moments</p>
+        <div class="videos-grid">
+            <!-- Video 1: Placeholder with embed option -->
+            <div class="video-item">
+                <div class="video-container">
+                    <iframe
+                        width="100%"
+                        height="300"
+                        src="Saved Pictures/hulahooop.mp4"
+                        title="My Happiness Video"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <h3>Birthday Vibes 🎉</h3>
+                <p>Celebrating the joy of turning 17 with my favorite moments</p>
+            </div>
+
+            <!-- Video 2 -->
+            <div class="video-item">
+                <div class="video-container">
+                    <iframe
+                        width="100%"
+                        height="300"
+                        src="Saved Pictures/cubies.mp4"
+                        title="My Happiness Video"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <h3>Adventures & Fun 🌟</h3>
+                <p>Highlights from my recent adventures and fun times</p>
+            </div>
+
+            <!-- Video 3 -->
+            <div class="video-item">
+                <div class="video-container">
+                    <iframe
+                        width="100%"
+                        height="300"
+                        src="Saved Pictures/hawajaoga.mp4"
+                        title="My Happiness Video"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <h3>With My Friends 👯</h3>
+                <p>Quality time with the people who make me happy</p>
+            </div>
+
+            <!-- Video 4 -->
+            <div class="video-item">
+                <div class="video-container">
+                    <iframe
+                        width="100%"
+                        height="300"
+                        src="Saved Pictures/shosh.mp4"
+                        title="My Happiness Video"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <h3>Growing & Learning 📚</h3>
+                <p>My journey of growth and learning these past years</p>
+            </div>
+
+            <!-- Video 5 -->
+            <div class="video-item">
+                <div class="video-container">
+                    <iframe
+                        width="100%"
+                        height="300"
+                        src="Saved Pictures/lipsync.mp4"
+                        title="My Happiness Video"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <h3>Special Moments 💫</h3>
+                <p>Cherished memories that mean the world to me</p>
+            </div>
+
+            <!-- Video 6 -->
+            <div class="video-item">
+                <div class="video-container">
+                    <iframe
+                        width="100%"
+                        height="300"
+                        src="Saved Pictures/WhatsApp Video 2026-03-18 at 04.54.26.mp4"
+                        title="My Happiness Video"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <h3>Turning 17 💚</h3>
+                <p>Celebrating this milestone with everyone I love</p>
+            </div>
+        </div>
+        <p class="gallery-note">
+            📝 <em>To customize videos: Replace the YouTube embed URLs with your own video links.
+            You can use YouTube, Vimeo, or any platform that provides embed codes.</em>
+        </p>
+    </section>
+
+    <!-- Upload Media Section -->
+    <section id="upload" class="upload-section">
+        <h2>Share Your Memories With Me! 📸🎥</h2>
+        <p class="section-subtitle">Upload photos and videos you have of me to celebrate together</p>
+
+        <!-- Upload Form -->
+        <div class="upload-container">
+            <div class="upload-form-wrapper">
+                <form id="uploadForm" class="upload-form">
+                    <div class="upload-input-group">
+                        <label for="mediaInput" class="upload-label">
+                            <div class="upload-icon">📁</div>
+                            <span>Click to upload or drag & drop</span>
+                            <small>Images (JPG, PNG, GIF) or Videos (MP4, WebM)</small>
+                        </label>
+                        <input
+                            type="file"
+                            id="mediaInput"
+                            accept="image/*,video/*"
+                            multiple
+                            class="upload-input"
+                        >
+                    </div>
+                    <button type="submit" class="btn btn-primary">Upload Media</button>
+                </form>
+                <p class="upload-note">
+                    💡 <em>Your photos and videos are stored in your browser's memory.
+                    They will help make this celebration extra special!</em>
+                </p>
+            </div>
+
+            <!-- Uploaded Media Gallery -->
+            <div class="uploaded-media-section">
+                <h3>📌 Shared Memories</h3>
+                <div class="uploaded-media-grid" id="uploadedMediaGrid">
+                    <!-- Uploaded media will appear here -->
+                    <p class="empty-message">No memories shared yet. Be the first to upload! 💝</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="achievements-section">
+        <h2>My Milestones & Achievements ⭐</h2>
+        <p class="section-subtitle">Celebrating my personal growth</p>
+        <div class="achievements-grid">
+            <div class="achievement-card">
+                <div class="achievement-icon">🎓</div>
+                <h3>Education</h3>
+                <p>Completed my highschool with honors and started a new learning journey</p>
+            </div>
+            <div class="achievement-card">
+                <div class="achievement-icon">💼</div>
+                <h3>Career</h3>
+                <p>Landed my dream job and growing professionally every day</p>
+            </div>
+            <div class="achievement-card">
+                <div class="achievement-icon">✈️</div>
+                <h3>Adventures</h3>
+                <p>Visited many destinations and there are many more to explore</p>
+            </div>
+            <div class="achievement-card">
+                <div class="achievement-icon">💪</div>
+                <h3>Personal Growth</h3>
+                <p>Challenged myself and overcame my biggest fears</p>
+            </div>
+            <div class="achievement-card">
+                <div class="achievement-icon">🤝</div>
+                <h3>Relationships</h3>
+                <p>Deepened friendships and expanded my circle of amazing people</p>
+            </div>
+            <div class="achievement-card">
+                <div class="achievement-icon">🎨</div>
+                <h3>Creativity</h3>
+                <p>Started pursuing creative projects I'm truly passionate about</p>
+            </div>
+        </div>
+        <p class="section-note">
+            💡 <em>Feel free to customize these achievements to reflect your personal milestones and growth!</em>
+        </p>
+    </section>
+
+    <!-- Guestbook Section -->
+    <section id="guestbook" class="guestbook-section">
+        <h2>Birthday Guestbook 📖</h2>
+        <p class="section-subtitle">Leave your birthday wishes and messages</p>
+
+        <form class="guestbook-form" id="guestbookForm">
+            <div class="form-group">
+                <input
+                    type="text"
+                    placeholder="Your Name"
+                    id="visitorName"
+                    required
+                    maxlength="50"
+                >
+            </div>
+            <div class="form-group">
+                <textarea
+                    placeholder="Write your birthday message here... 💝"
+                    id="visitorMessage"
+                    rows="4"
+                    required
+                    maxlength="300"
+                ></textarea>
+                <span class="char-count"><span id="charCount">0</span>/300</span>
+            </div>
+            <button type="submit" class="btn btn-primary">Post Message</button>
+        </form>
+
+        <!-- Guestbook Messages Display -->
+        <div class="guestbook-messages" id="guestbookMessages">
+            <!-- Messages will be added here by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Gift Section -->
+    <section id="gifts" class="gifts-section">
+        <h2>Send a Birthday Gift 🎁</h2>
+        <p class="section-subtitle">Your generosity means the world to me</p>
+
+        <div class="gifts-container">
+            <div class="gift-card">
+                <div class="gift-icon">📱</div>
+                <h3>M-Pesa</h3>
+                <p>Send money via M-Pesa (East Africa)</p>
+                <p class="gift-phone">Phone: +254 0113353637</p>
+                <p class="gift-instruction">Send to: <strong>+254 0113353637</strong></p>
+            </div>
+            <div class="gift-card">
+                <div class="gift-icon">💳</div>
+                <h3>PayPal</h3>
+                <p>Send money via PayPal (Worldwide)</p>
+                <a href="https://paypal.me/" target="_blank" class="btn btn-secondary">Send via PayPal</a>
+            </div>
+            <div class="gift-card">
+                <div class="gift-icon">💌</div>
+                <h3>Send a Message</h3>
+                <p>Can't send money? A heartfelt message is priceless!</p>
+                <button class="btn btn-secondary" onclick="document.getElementById('guestbook').scrollIntoView({behavior: 'smooth'})">
+                    Leave a Message
+                </button>
+            </div>
+        </div>
+
+        <div class="gift-note">
+            <p>
+                💝 <strong>No pressure!</strong> Your presence means more to me than any gift.
+                If you'd like to send a birthday wish, visiting this page and leaving a message in the guestbook is the greatest gift you can give me!
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Made with 💜 for my amazing friends</p>
+        <p>Yours lovely FAINAH </p>
+        <p>Birthday: March 21, 2026</p>
+    </footer>
+
+    <!-- JavaScript files -->
+    <script src="script.js"></script>
+</body>
+</html>
